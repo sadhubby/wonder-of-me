@@ -12,9 +12,9 @@ type GymHeatmapCardProps = {
 
 export function GymHeatmapCard({ gym }: GymHeatmapCardProps) {
   return (
-    <Card glow="bg-accent-emerald/10" className="md:col-span-2 xl:col-span-7">
+    <Card glow="bg-amber/10" className="md:col-span-2 xl:col-span-7">
       <CardHeading
-        icon={<Dumbbell className="size-5 text-accent-emerald-ink" />}
+        icon={<Dumbbell className="size-5 text-amber-ink" />}
         iconClassName="shadow-[inset_0_0_20px_rgba(245,158,11,0.12)]"
         title="Gym consistency"
       />
@@ -52,7 +52,7 @@ export function GymHeatmapCard({ gym }: GymHeatmapCardProps) {
           <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs text-text-secondary">
             {gym.recent.slice(0, 4).map((workout) => (
               <span key={workout.id} className="inline-flex items-center gap-2">
-                <span className="size-1.5 rounded-full bg-accent-emerald" />
+                <span className="size-1.5 rounded-full bg-amber" />
                 <span className="font-medium text-text-primary">{workout.split}</span>
                 <span>{formatShortDate(workout.date)}</span>
                 {workout.durationMinutes ? (

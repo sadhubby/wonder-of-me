@@ -16,19 +16,19 @@ const colorMeta: Record<MtgColor, { label: string; className: string }> = {
   U: { label: "Blue", className: "bg-[#7dd3fc] text-[#0c2633]" },
   B: { label: "Black", className: "bg-[#7c6f9e] text-[#140f21]" },
   R: { label: "Red", className: "bg-coral text-white" },
-  G: { label: "Green", className: "bg-accent-emerald text-[#052e22]" },
+  G: { label: "Green", className: "bg-amber text-[#052e22]" },
 };
 
 export function DeckVault({ decks }: DeckVaultProps) {
   return (
-    <Card glow="bg-glow-rose/25" className="md:col-span-2 xl:col-span-8">
+    <Card glow="bg-rose/25" className="md:col-span-2 xl:col-span-8">
       <CardHeading
-        icon={<Layers3 className="size-5 text-sky-ink" />}
+        icon={<Layers3 className="size-5 text-rose-ink" />}
         iconClassName="shadow-[inset_0_0_20px_rgba(244,114,182,0.12)]"
         title="Commander vault"
         action={
           <Label as="span" className="hidden items-center gap-1.5 sm:inline-flex">
-            <Sparkles className="size-3 text-gold-ink" aria-hidden="true" />
+            <Sparkles className="size-3 text-amber-ink" aria-hidden="true" />
             {decks.length} decks
           </Label>
         }
@@ -68,7 +68,7 @@ export function DeckVault({ decks }: DeckVaultProps) {
                       title={colorMeta[color].label}
                       aria-label={colorMeta[color].label}
                       className={cn(
-                        "flex size-5 items-center justify-center rounded-full border border-black/20 text-[0.6rem] font-bold shadow-sm",
+                        "flex size-5 items-center justify-center rounded-full border border-black/20 text-xs font-bold shadow-sm",
                         colorMeta[color].className,
                       )}
                     >
@@ -79,7 +79,7 @@ export function DeckVault({ decks }: DeckVaultProps) {
               </div>
 
               <div className="flex items-center justify-between gap-3 px-3 py-2.5">
-                <p className="line-clamp-1 text-[0.65rem] text-text-secondary">
+                <p className="line-clamp-1 text-xs text-text-secondary">
                   {deck.notes ?? "Commander deck"}
                 </p>
                 {deck.decklistUrl ? (
@@ -87,13 +87,13 @@ export function DeckVault({ decks }: DeckVaultProps) {
                     href={deck.decklistUrl}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="inline-flex shrink-0 items-center gap-1 text-[0.65rem] font-medium text-text-secondary transition-colors hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                    className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-text-secondary transition-colors hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
                   >
                     Decklist
                     <ArrowUpRight className="size-3" aria-hidden="true" />
                   </a>
                 ) : (
-                  <span className="text-[0.65rem] text-text-secondary">
+                  <span className="text-xs text-text-secondary">
                     No link
                   </span>
                 )}
@@ -103,12 +103,12 @@ export function DeckVault({ decks }: DeckVaultProps) {
         </div>
       ) : (
         <div className="flex flex-1 flex-col items-center justify-center rounded-panel border border-dashed border-white/[0.08] px-6 py-10 text-center">
-          <Layers3 className="size-6 text-sky-ink/70" aria-hidden="true" />
+          <Layers3 className="size-6 text-rose-ink/70" aria-hidden="true" />
           <p className="mt-3 text-sm font-medium text-text-primary">
             The vault is empty
           </p>
           <p className="mt-1 text-xs text-text-secondary">
-            Run the seed script or add decks to the database.
+            Decks will show up here once they’re added.
           </p>
         </div>
       )}

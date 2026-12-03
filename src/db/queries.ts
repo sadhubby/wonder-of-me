@@ -392,7 +392,7 @@ export async function getDashboardSnapshot(): Promise<DashboardSnapshot> {
     return emptySnapshot(today, config, {
       ok: false,
       message:
-        "Data is temporarily unavailable. Confirm the Turso credentials and run the database migrations.",
+        "Today's data couldn't load. Try refreshing in a minute.",
     });
   }
 }

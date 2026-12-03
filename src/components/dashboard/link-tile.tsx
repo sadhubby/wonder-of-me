@@ -10,7 +10,6 @@ type LinkTileProps = {
   description: string;
   href?: string;
   icon: ReactNode;
-  eyebrow?: string;
   accentClassName: string;
   emptyHint: string;
   className?: string;
@@ -21,7 +20,6 @@ export function LinkTile({
   description,
   href,
   icon,
-  eyebrow,
   accentClassName,
   emptyHint,
   className,
@@ -59,24 +57,19 @@ export function LinkTile({
             aria-hidden="true"
           />
         ) : (
-          <Label as="span">Not set</Label>
+          <Label as="span">Coming soon</Label>
         )}
       </div>
 
       <div className="mt-auto pt-6">
-        {eyebrow ? (
-          <Label as="span" className="mb-2 block">
-            {eyebrow}
-          </Label>
-        ) : null}
         <h2 className="text-lg font-semibold tracking-tight text-text-primary">
           {title}
         </h2>
         <p className="mt-1.5 text-xs leading-relaxed text-text-secondary">
           {description}
         </p>
-        {!href ? (
-          <p className="mt-3 text-[0.65rem] text-text-secondary">
+        {!href && process.env.NODE_ENV !== "production" ? (
+          <p className="mt-3 text-xs text-text-secondary">
             Set <Code>{emptyHint}</Code> in your environment
           </p>
         ) : null}

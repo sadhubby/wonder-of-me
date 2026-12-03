@@ -32,12 +32,10 @@ Each family has a **fill** token and an **ink** token. Fills are saturated and u
 
 | Family | Fill | Ink |
 | --- | --- | --- |
-| Gym | `accent-emerald` `#f59e0b`, `accent-emerald-deep` `#b45309` | `accent-emerald-ink` `#fcd34d` |
-| Reading | `accent-violet` `#f472b6`, `accent-violet-deep` `#be185d` | `accent-violet-ink` `#fbcfe8` |
+| Gym / carbs / alerts | `amber` `#f59e0b`, `amber-deep` `#b45309` | `amber-ink` `#fcd34d` |
+| Reading / garden / fat | `rose` `#f472b6`, `rose-deep` `#be185d` | `rose-ink` `#fbcfe8` |
 | Nutrition / portfolio | `coral` `#e11d48` | `coral-ink` `#fecdd3` |
-| Carbs / alerts | `gold` `#f59e0b` | `gold-ink` `#fde68a` |
-| Garden / fat | `sky` `#f472b6` | `sky-ink` `#fbcfe8` |
-| Spotify (brand exception) | `accent-spotify` `#1db954` | `accent-spotify-ink` `#86efac` |
+| Spotify (brand exception) | `spotify` `#1db954` | `spotify-ink` `#86efac` |
 
 ### Typography
 
@@ -47,7 +45,7 @@ Each family has a **fill** token and an **ink** token. Fills are saturated and u
 | `text-secondary` | `#fce7f3` | Timestamps, labels, hints |
 | `focus` | `#ffffff` | Focus-visible outlines |
 
-A subtle `text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25)` adds separation from the background. It is never used as a substitute for contrast. Numbers use Geist Mono; body copy uses Geist Sans.
+All text, numbers included, is set in Bricolage Grotesque (`--font-bricolage`). Geist Mono is used only for Telegram command snippets. Labels are sentence case, never all caps, and nothing is set below `text-xs` (0.75rem). There is no text shadow; contrast comes from the colors themselves.
 
 ## Glass hierarchy
 
@@ -73,7 +71,7 @@ Static metadata is plain text, not pill-shaped. Pills are reserved for nothing a
 
 | Element | Before | After |
 | --- | --- | --- |
-| Header status | Two `rounded-full` pills | One plain uppercase line: `Read-only · Telegram → Turso` |
+| Header status | Two `rounded-full` pills | Removed; visitors don't need to see the stack |
 | Nutrition date | `rounded-full` pill | Removed; the snapshot row already shows the date |
 | Nutrition target | `rounded-full` tinted pill | Plain accent text |
 | Gym streak | `rounded-full` bordered pill | Plain accent text |
@@ -83,7 +81,7 @@ Static metadata is plain text, not pill-shaped. Pills are reserved for nothing a
 | Deck count | `rounded-full` bordered pill | Plain text |
 | Decklist control | `glass-button rounded-full` | Plain text link with focus outline |
 | Spotify badge | `rounded-full` pill | Removed; the card title and body already identify Spotify |
-| Link tile “Not set” | `rounded-full` pill | Plain uppercase text |
+| Link tile “Coming soon” | `rounded-full` pill | Plain sentence-case text; the env var hint shows only in development |
 | Error retry | `glass-button rounded-full` | `glass-button rounded-lg` |
 
 Kept as-is: WUBRG pips, status dots, progress bars, equalizer bars, and skeleton placeholders. Those are functional shapes, not badges.
@@ -136,13 +134,13 @@ components/dashboard/
 
   | Level | Formula |
   | --- | --- |
-  | 0 | 10% `accent-emerald-deep` into `surface` |
-  | 1 | 45% `accent-emerald-deep` into `surface` |
-  | 2 | `accent-emerald-deep` |
-  | 3 | `accent-emerald` |
-  | 4 | 45% `text-primary` into `accent-emerald` |
+  | 0 | 10% `amber-deep` into `surface` |
+  | 1 | 45% `amber-deep` into `surface` |
+  | 2 | `amber-deep` |
+  | 3 | `amber` |
+  | 4 | 45% `text-primary` into `amber` |
 
-- Reading scale: the same ramp with `accent-violet-deep` and `accent-violet`.
+- Reading scale: the same ramp with `rose-deep` and `rose`.
 - Weekday labels show Monday / Wednesday / Friday.
 - Tooltips show value + human-readable date.
 - Small screens get a horizontal-scroll container; the card itself never breaks the grid.
@@ -151,8 +149,8 @@ components/dashboard/
 
 These are deliberate deviations and must not be treated as accidental drift.
 
-- **Magic: The Gathering WUBRG pips.** Color-identity badges keep their print-authentic colors: W `#f4e8c1`, U `#7dd3fc`, B `#7c6f9e`, R `coral`, G `accent-emerald`. The red pip uses white text for contrast. They are small functional indicators, not surfaces.
-- **Spotify brand green.** `accent-spotify` `#1db954` (fill) and `accent-spotify-ink` `#86efac` (text) are retained for brand recognition. No other green is used.
+- **Magic: The Gathering WUBRG pips.** Color-identity badges keep their print-authentic colors: W `#f4e8c1`, U `#7dd3fc`, B `#7c6f9e`, R `coral`, G `amber`. The red pip uses white text for contrast. They are small functional indicators, not surfaces.
+- **Spotify brand green.** `spotify` `#1db954` (fill) and `spotify-ink` `#86efac` (text) are retained for brand recognition. No other green is used.
 - **Neutral alpha overlays.** `bg-white/[0.03-0.1]`, `border-white/[0.1-0.2]`, and `bg-black/[0.08-0.15]` are functional neutrals for depth and hairline edges. Text-bearing labels stay plain so pale text keeps its contrast margin.
 - **Palette alpha derivatives.** Gradients and inset shadows may express palette colors as raw `rgba()` values (for example `rgba(244, 114, 182, 0.28)` for `rose`). The hue always comes from the palette.
 
@@ -170,4 +168,4 @@ These are deliberate deviations and must not be treated as accidental drift.
 
 ## Editing the palette
 
-Change the variables in `src/app/globals.css` under `@theme inline`. Tailwind utilities such as `bg-rose`, `text-text-secondary`, `border-glass-border`, and `bg-accent-emerald` update automatically. Heatmap ramps live in the `:root` block below the theme as `--color-heat-gym-*` and `--color-heat-reading-*`; they reference the theme tokens and recalculate automatically.
+Change the variables in `src/app/globals.css` under `@theme inline`. Tailwind utilities such as `bg-rose`, `text-text-secondary`, `border-glass-border`, and `bg-amber` update automatically. Heatmap ramps live in the `:root` block below the theme as `--color-heat-gym-*` and `--color-heat-reading-*`; they reference the theme tokens and recalculate automatically.

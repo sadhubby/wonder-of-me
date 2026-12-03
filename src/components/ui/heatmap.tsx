@@ -80,8 +80,8 @@ function Calendar({ data, variant, unit, blockSize }: CalendarProps) {
             );
 
             return activity.count > 0
-              ? `${activity.count} ${unit} · ${date}`
-              : `No activity · ${date}`;
+              ? `${activity.count} ${unit} on ${date}`
+              : `No activity on ${date}`;
           },
         },
       }}
