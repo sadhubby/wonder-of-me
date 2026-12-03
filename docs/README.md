@@ -1,29 +1,48 @@
-# Wonder of Me — Documentation
+# Wonder of Me
 
-A single-user, read-only personal command center built with Next.js, Turso, and a Telegram write gateway. The UI is an asymmetrical bento grid with a nocturnal frosted-glass aesthetic: dual GitHub-style heatmaps, nutrition telemetry, a full Library, a Commander deck vault, external link tiles, and a Spotify shell.
+Wonder of Me is a personal dashboard: one page that shows what I've been up to. It covers the gym sessions I've logged, the pages I've read, what I've eaten today, the books on my shelf and the Magic: The Gathering Commander decks I play.
 
-## Documentation map
+I wanted one place to see my habits at a glance without opening four apps. Logging has to be quick, or I won't do it. So I log everything by texting a Telegram bot from my phone:
 
-| Document | What it covers |
+```text
+/gym push 45 | bench press 4x8
+/read Dune 32 45
+/eat 620 45 60 20 chicken bowl
+```
+
+The bot saves each entry to the database, and the dashboard shows it on the next page load. Anyone with the link can view the page, but there's nothing to click that changes anything. The only way to add or edit data is through the bot, and the bot only listens to my chat.
+
+## What's on the page
+
+- **Gym and reading heatmaps.** A GitHub-style calendar for each, so streaks and gaps are easy to spot, plus a few totals.
+- **Today's food.** Calories against a daily target, with protein, carbs and fat.
+- **Library.** The books I'm reading, have finished or have paused, with progress for each.
+- **Commander decks.** Each commander's art, color identity and a link to the decklist.
+- **Links.** My portfolio and my digital garden.
+- **Now playing.** A placeholder for Spotify. It isn't connected yet.
+
+The look is frosted glass over a dark rose and amber background, laid out as a bento grid of mismatched tiles.
+
+## How it's built
+
+Next.js reads from a Turso (SQLite) database every time the page loads, so the numbers are always current. A single route receives Telegram's webhook, checks the secret and the chat ID, and writes the entry. The [architecture doc](./architecture.md) has the full picture.
+
+## The rest of the docs
+
+| Doc | Read it when you want to… |
 | --- | --- |
-| [Architecture](./architecture.md) | Stack, directory map, rendering model, data flow, security boundaries |
-| [Database](./database.md) | Drizzle schema, heatmap aggregation, migrations, seed data |
-| [Telegram gateway](./telegram.md) | Bot setup, webhook security, command grammar, troubleshooting |
-| [UI design system](./ui-design.md) | Color tokens, glass/solid-card rule, bento layout, components |
-| [Deployment](./deployment.md) | Turso, Vercel, environment variables, webhook registration |
-| [Handoff plan](./handoff-plan.md) | Agreed next feature, deployment steps, and recent work context |
-| [App logic implementation plan](./app-logic-plan.md) | Step-by-step plan for retry-safe Telegram writes, typed undo, the Library, tests, and BotFather |
+| [Architecture](./architecture.md) | understand how the pieces fit and where the security boundaries are |
+| [Database](./database.md) | see the tables, how the heatmaps are calculated, or change the seed data |
+| [Telegram bot](./telegram.md) | set up the bot or look up every command (`/status`, `/book`, `/finish` and `/undo` too) |
+| [UI design](./ui-design.md) | work with the colors, the type or the card layout |
+| [Deployment](./deployment.md) | put it on Vercel with Turso and register the webhook |
+| [Roadmap](./roadmap.md) | see what's done and what's next |
+| [Handoff plan](./handoff-plan.md) | pick the work back up after a break |
+| [App logic plan](./app-logic-plan.md) | dig into how retries, undo and the Library were implemented |
 
-## Project principles
+## Ground rules
 
-1. **Public dashboard is read-only.** There are no write actions in the web UI.
-2. **Telegram is the only mutation surface.** `/gym`, `/read`, and `/eat` write through a single authenticated route handler.
-3. **Data is relational where it matters and JSON where it helps.** Heatmaps query dates; workout exercises and MTG color identities use JSON columns.
-4. **Text stays crisp.** Text-heavy cards use a solid-core opacity layer; media and telemetry cards use frosted glass.
-5. **The dashboard is live.** Database reads are request-time, streamed inside a Suspense boundary, not baked into the static shell.
-
-## Current scope
-
-- Live: gym, reading, nutrition, Library, MTG decks, external tiles.
-- Stubbed intentionally: Spotify now-playing. The visual shell and data seam are present, but OAuth/API wiring is deferred.
-- Sample content is seeded for first-run visuals. Replace it in `src/db/seed.ts` or directly in the database.
+1. **The website only displays data.** Nothing on the page writes to the database.
+2. **Telegram is the only way in.** Every write goes through one authenticated route.
+3. **Data is always current.** The page reads the database on each request rather than serving a cached build.
+4. **Placeholders are honest.** The sample books, decks and logs come from `src/db/seed.ts`, and Spotify stays an empty card until it's actually connected.
