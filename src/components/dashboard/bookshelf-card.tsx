@@ -18,9 +18,9 @@ const statusLabels: Record<BookSummary["status"], string> = {
 
 export function BookshelfCard({ books }: BookshelfCardProps) {
   return (
-    <Card variant="solid" glow="bg-accent-violet/[0.045]" className="xl:col-span-5">
+    <Card variant="solid" glow="bg-rose/[0.045]" className="xl:col-span-5">
       <CardHeading
-        icon={<Library className="size-5 text-accent-violet-ink" />}
+        icon={<Library className="size-5 text-rose-ink" />}
         iconClassName="shadow-[inset_0_0_20px_rgba(244,114,182,0.12)]"
         title="Library"
       />
@@ -41,7 +41,7 @@ export function BookshelfCard({ books }: BookshelfCardProps) {
                 ) : (
                   <div className="flex h-full items-center justify-center">
                     <BookOpen
-                      className="size-5 text-accent-violet-ink/70"
+                      className="size-5 text-rose-ink/70"
                       aria-hidden="true"
                     />
                   </div>
@@ -55,7 +55,7 @@ export function BookshelfCard({ books }: BookshelfCardProps) {
                   </p>
                   <Label
                     as="span"
-                    className="shrink-0 rounded-full bg-accent-violet/10 px-2 py-1 text-[0.55rem] text-accent-violet-ink"
+                    className="shrink-0 rounded-full bg-rose/10 px-2 py-1 text-xs text-rose-ink"
                   >
                     {statusLabels[book.status]}
                   </Label>
@@ -67,14 +67,14 @@ export function BookshelfCard({ books }: BookshelfCardProps) {
                 <div className="mt-2.5 space-y-1.5">
                   <ProgressBar
                     value={book.progress ?? 0}
-                    barClassName="bg-accent-violet"
+                    barClassName="bg-rose"
                     label={
                       book.progress !== null
                         ? `${book.progress}% complete`
                         : "Reading progress"
                     }
                   />
-                  <div className="flex items-center justify-between text-[0.65rem] text-text-secondary">
+                  <div className="flex items-center justify-between text-xs text-text-secondary">
                     <span>
                       {book.loggedPages.toLocaleString("en-US")} pages
                       {book.totalPages ? ` / ${book.totalPages.toLocaleString("en-US")}` : " logged"}
@@ -86,7 +86,7 @@ export function BookshelfCard({ books }: BookshelfCardProps) {
                     </span>
                   </div>
                   {book.startedAt ? (
-                    <p className="text-[0.65rem] text-text-secondary">
+                    <p className="text-xs text-text-secondary">
                       Started {formatShortDate(book.startedAt)}
                     </p>
                   ) : null}
@@ -97,7 +97,7 @@ export function BookshelfCard({ books }: BookshelfCardProps) {
         </div>
       ) : (
         <div className="flex flex-1 flex-col items-center justify-center rounded-panel border border-dashed border-white/[0.08] px-6 py-10 text-center">
-          <BookOpen className="size-6 text-accent-violet-ink/70" aria-hidden="true" />
+          <BookOpen className="size-6 text-rose-ink/70" aria-hidden="true" />
           <p className="mt-3 text-sm font-medium text-text-primary">
             The library is empty
           </p>

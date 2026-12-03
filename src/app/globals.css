@@ -10,35 +10,21 @@
   --color-glass-border: rgba(255, 255, 255, 0.22);
   --color-surface-alpha: rgba(28, 10, 26, 0.68);
   --color-rose: #f472b6;
+  --color-rose-deep: #be185d;
+  --color-rose-ink: #fbcfe8;
   --color-coral: #e11d48;
-  --color-amber: #f59e0b;
-  --color-glow-rose: #f472b6;
-  --color-glow-coral: #e11d48;
-  --color-glow-amber: #f59e0b;
-  --color-accent-emerald: #f59e0b;
-  --color-accent-emerald-deep: #b45309;
-  --color-accent-emerald-ink: #fcd34d;
-  --color-accent-violet: #f472b6;
-  --color-accent-violet-deep: #be185d;
-  --color-accent-violet-ink: #fbcfe8;
-  --color-accent-spotify: #1db954;
-  --color-accent-spotify-ink: #86efac;
   --color-coral-ink: #fecdd3;
-  --color-peach: #fecdd3;
-  --color-gold: #f59e0b;
-  --color-gold-ink: #fde68a;
-  --color-sky: #f472b6;
-  --color-sky-ink: #fbcfe8;
+  --color-amber: #f59e0b;
+  --color-amber-deep: #b45309;
+  --color-amber-ink: #fcd34d;
+  --color-spotify: #1db954;
+  --color-spotify-ink: #86efac;
   --color-focus: #ffffff;
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-bricolage);
   --font-mono: var(--font-geist-mono);
-  --text-eyebrow: 0.65rem;
-  --text-caption: 0.7rem;
   --text-metric-sm: 1.25rem;
   --text-metric: 1.5rem;
   --text-metric-lg: 1.875rem;
-  --tracking-eyebrow: 0.18em;
-  --tracking-label: 0.22em;
   --radius-card: 1.75rem;
   --radius-panel: 1rem;
   --radius-control: 0.625rem;
@@ -169,38 +155,38 @@
 
   --color-heat-gym-0: color-mix(
     in oklab,
-    var(--color-accent-emerald-deep) 10%,
+    var(--color-amber-deep) 10%,
     var(--color-surface)
   );
   --color-heat-gym-1: color-mix(
     in oklab,
-    var(--color-accent-emerald-deep) 45%,
+    var(--color-amber-deep) 45%,
     var(--color-surface)
   );
-  --color-heat-gym-2: var(--color-accent-emerald-deep);
-  --color-heat-gym-3: var(--color-accent-emerald);
+  --color-heat-gym-2: var(--color-amber-deep);
+  --color-heat-gym-3: var(--color-amber);
   --color-heat-gym-4: color-mix(
     in oklab,
     var(--color-text-primary) 45%,
-    var(--color-accent-emerald)
+    var(--color-amber)
   );
 
   --color-heat-reading-0: color-mix(
     in oklab,
-    var(--color-accent-violet-deep) 12%,
+    var(--color-rose-deep) 12%,
     var(--color-surface)
   );
   --color-heat-reading-1: color-mix(
     in oklab,
-    var(--color-accent-violet-deep) 45%,
+    var(--color-rose-deep) 45%,
     var(--color-surface)
   );
-  --color-heat-reading-2: var(--color-accent-violet-deep);
-  --color-heat-reading-3: var(--color-accent-violet);
+  --color-heat-reading-2: var(--color-rose-deep);
+  --color-heat-reading-3: var(--color-rose);
   --color-heat-reading-4: color-mix(
     in oklab,
     var(--color-text-primary) 45%,
-    var(--color-accent-violet)
+    var(--color-rose)
   );
 }
 
@@ -215,9 +201,8 @@ html {
 body {
   min-height: 100vh;
   color: var(--color-text-primary);
-  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   text-rendering: optimizeLegibility;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
 }
 
 .glass-button:hover {

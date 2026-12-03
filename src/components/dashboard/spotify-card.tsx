@@ -6,9 +6,9 @@ const bars = [0.55, 0.9, 0.4, 1, 0.65, 0.8, 0.45];
 
 export function SpotifyCard() {
   return (
-    <Card glow="bg-accent-spotify/10" className="xl:col-span-4">
+    <Card glow="bg-spotify/10" className="xl:col-span-4">
       <CardHeading
-        icon={<Music2 className="size-5 text-accent-spotify-ink" />}
+        icon={<Music2 className="size-5 text-spotify-ink" />}
         iconClassName="shadow-[inset_0_0_20px_rgba(29,185,84,0.12)]"
         title="Now playing"
       />
@@ -21,7 +21,7 @@ export function SpotifyCard() {
               {bars.map((height, index) => (
                 <span
                   key={index}
-                  className="equalizer-bar flex-1 rounded-sm bg-accent-spotify/55"
+                  className="equalizer-bar flex-1 rounded-sm bg-spotify/55"
                   style={{
                     height: `${height * 100}%`,
                     animationDelay: `${index * 0.13}s`,
@@ -32,23 +32,22 @@ export function SpotifyCard() {
           </div>
 
           <div className="min-w-0 flex-1">
-            <p className="text-xs font-medium uppercase tracking-[0.18em] text-text-secondary">
+            <p className="text-xs font-medium text-text-secondary">
               Nothing playing
             </p>
             <p className="mt-1 truncate text-sm font-semibold text-text-primary">
-              Spotify is not connected
+              Quiet for now
             </p>
             <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-text-secondary">
-              Live playback will appear here once Spotify credentials are wired
-              up.
+              What I’m listening to will show up here.
             </p>
           </div>
         </div>
 
-        <div className="mt-4 flex items-center justify-center gap-2 rounded-xl border border-dashed border-white/[0.08] px-3 py-3 text-[0.65rem] uppercase tracking-[0.16em] text-text-secondary">
-          <Radio className="size-3.5 text-accent-spotify-ink/70" aria-hidden="true" />
-          Player shell ready
-          <AudioLines className="size-3.5 text-accent-spotify-ink/70" aria-hidden="true" />
+        <div className="mt-4 flex items-center justify-center gap-2 rounded-xl border border-dashed border-white/[0.08] px-3 py-3 text-xs text-text-secondary">
+          <Radio className="size-3.5 text-spotify-ink/70" aria-hidden="true" />
+          Spotify coming soon
+          <AudioLines className="size-3.5 text-spotify-ink/70" aria-hidden="true" />
         </div>
       </div>
     </Card>

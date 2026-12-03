@@ -12,9 +12,9 @@ type ReadingHeatmapCardProps = {
 
 export function ReadingHeatmapCard({ reading }: ReadingHeatmapCardProps) {
   return (
-    <Card glow="bg-accent-violet/10" className="md:col-span-2 xl:col-span-7">
+    <Card glow="bg-rose/10" className="md:col-span-2 xl:col-span-7">
       <CardHeading
-        icon={<BookOpen className="size-5 text-accent-violet-ink" />}
+        icon={<BookOpen className="size-5 text-rose-ink" />}
         iconClassName="shadow-[inset_0_0_20px_rgba(244,114,182,0.12)]"
         title="Reading velocity"
       />
@@ -63,14 +63,14 @@ export function ReadingHeatmapCard({ reading }: ReadingHeatmapCardProps) {
                 key={log.id}
                 className="inset-tile flex items-center gap-3 px-3 py-2"
               >
-                <div className="flex size-8 shrink-0 items-center justify-center rounded-control bg-accent-violet/10 text-accent-violet-ink">
+                <div className="flex size-8 shrink-0 items-center justify-center rounded-control bg-rose/10 text-rose-ink">
                   <BookOpen className="size-4" aria-hidden="true" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-xs font-medium text-text-primary">
                     {log.title}
                   </p>
-                  <p className="flex items-center gap-1.5 text-[0.65rem] text-text-secondary">
+                  <p className="flex items-center gap-1.5 text-xs text-text-secondary">
                     <span>{formatShortDate(log.date)}</span>
                     <span className="size-0.5 rounded-full bg-text-secondary/50" />
                     <span>{log.pages} pages</span>

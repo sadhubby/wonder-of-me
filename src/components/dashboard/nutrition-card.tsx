@@ -27,20 +27,20 @@ export function NutritionCard({ nutrition }: NutritionCardProps) {
       label: "Carbs",
       value: totals.carbs,
       target: targets.carbs,
-      bar: "bg-gold",
-      text: "text-gold-ink",
+      bar: "bg-amber",
+      text: "text-amber-ink",
     },
     {
       label: "Fat",
       value: totals.fat,
       target: targets.fat,
-      bar: "bg-sky",
-      text: "text-sky-ink",
+      bar: "bg-rose",
+      text: "text-rose-ink",
     },
   ];
 
   return (
-    <Card variant="solid" glow="bg-accent-emerald/[0.055]" className="xl:col-span-5">
+    <Card variant="solid" glow="bg-amber/[0.055]" className="xl:col-span-5">
       <CardHeading
         icon={<Flame className="size-5 text-coral-ink" />}
         iconClassName="shadow-[inset_0_0_20px_rgba(225,29,72,0.12)]"
@@ -51,7 +51,7 @@ export function NutritionCard({ nutrition }: NutritionCardProps) {
         <div
           className="relative mx-auto flex size-36 shrink-0 items-center justify-center rounded-full p-2 sm:mx-0"
           style={{
-            background: `conic-gradient(var(--color-accent-emerald) ${caloriePercent * 3.6}deg, rgba(255,255,255,0.065) 0deg)`,
+            background: `conic-gradient(var(--color-amber) ${caloriePercent * 3.6}deg, rgba(255,255,255,0.065) 0deg)`,
           }}
           role="img"
           aria-label={`${caloriePercent}% of daily calorie target consumed`}
@@ -63,11 +63,11 @@ export function NutritionCard({ nutrition }: NutritionCardProps) {
               </Metric>
               <Label
                 as="span"
-                className="mt-1.5 whitespace-nowrap text-[0.52rem] uppercase tracking-[0.12em] leading-none"
+                className="mt-1.5 whitespace-nowrap text-xs leading-none"
               >
                 kcal eaten
               </Label>
-              <span className="mt-1.5 whitespace-nowrap text-[0.56rem] font-medium leading-none text-accent-emerald-ink">
+              <span className="mt-1.5 whitespace-nowrap text-xs font-medium leading-none text-amber-ink">
                 {caloriePercent}% of target
               </span>
             </div>
@@ -131,7 +131,7 @@ export function NutritionCard({ nutrition }: NutritionCardProps) {
 
       <div className="mt-auto flex items-start gap-2.5 pt-6 text-xs leading-relaxed text-text-secondary">
         <UtensilsCrossed
-          className="mt-0.5 size-3.5 shrink-0 text-peach"
+          className="mt-0.5 size-3.5 shrink-0 text-coral-ink"
           aria-hidden="true"
         />
         <p>

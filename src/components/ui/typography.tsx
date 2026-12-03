@@ -12,7 +12,7 @@ export function Label({ children, className, as: Tag = "p" }: LabelProps) {
   return (
     <Tag
       className={cn(
-        "text-eyebrow font-medium uppercase tracking-eyebrow text-text-secondary",
+        "text-xs font-medium text-text-secondary",
         className,
       )}
     >
@@ -75,7 +75,7 @@ type HintProps = {
 export function Hint({ children, className, as: Tag = "p" }: HintProps) {
   return (
     <Tag
-      className={cn("text-caption leading-relaxed text-text-secondary", className)}
+      className={cn("text-xs leading-relaxed text-text-secondary", className)}
     >
       {children}
     </Tag>

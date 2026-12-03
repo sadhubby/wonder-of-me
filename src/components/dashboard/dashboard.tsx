@@ -19,13 +19,10 @@ type DashboardProps = {
 export function Dashboard({ data }: DashboardProps) {
   return (
     <div className="space-y-5">
-      <div className="glass-bar flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-3 text-xs text-text-secondary">
+      <div className="glass-bar flex flex-wrap items-center gap-3 rounded-2xl px-4 py-3 text-xs text-text-secondary">
         <span>
           Snapshot for{" "}
           <span className="text-text-primary">{formatLongDate(data.today)}</span>
-        </span>
-        <span className="font-mono text-[0.65rem] uppercase tracking-[0.16em]">
-          {data.timezone} · live from Turso
         </span>
       </div>
 
@@ -35,7 +32,7 @@ export function Dashboard({ data }: DashboardProps) {
           className="solid-card flex items-start gap-3 rounded-2xl px-4 py-3 text-sm text-text-secondary"
         >
           <CircleAlert
-            className="mt-0.5 size-4 shrink-0 text-gold-ink"
+            className="mt-0.5 size-4 shrink-0 text-amber-ink"
             aria-hidden="true"
           />
           <p>{data.status.message}</p>
@@ -52,7 +49,6 @@ export function Dashboard({ data }: DashboardProps) {
 
         <LinkTile
           title="Portfolio"
-          eyebrow="Selected work"
           description="The polished case studies, experiments, and shipped products."
           href={data.links.portfolio}
           icon={<BriefcaseBusiness className="size-5" />}
@@ -63,11 +59,10 @@ export function Dashboard({ data }: DashboardProps) {
 
         <LinkTile
           title="Digital garden"
-          eyebrow="Notes in progress"
           description="Half-formed ideas, permanent notes, and the reading trail behind them."
           href={data.links.garden}
           icon={<Sprout className="size-5" />}
-          accentClassName="text-sky-ink"
+          accentClassName="text-rose-ink"
           emptyHint="GARDEN_URL"
           className="xl:col-span-3"
         />

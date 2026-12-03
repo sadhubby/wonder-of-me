@@ -7,14 +7,14 @@ const commands = [
   {
     icon: Dumbbell,
     command: "/gym push 45 | bench 4x8",
-    tone: "text-accent-emerald-ink",
-    background: "bg-accent-emerald/10",
+    tone: "text-amber-ink",
+    background: "bg-amber/10",
   },
   {
     icon: BookOpen,
     command: "/read Dune 32 45",
-    tone: "text-accent-violet-ink",
-    background: "bg-accent-violet/10",
+    tone: "text-rose-ink",
+    background: "bg-rose/10",
   },
   {
     icon: Flame,
@@ -31,7 +31,7 @@ export function CommandGuideCard() {
       className="md:col-span-2 xl:col-span-6"
     >
       <CardHeading
-        icon={<Send className="size-5 text-accent-emerald-ink" />}
+        icon={<Send className="size-5 text-amber-ink" />}
         iconClassName="shadow-[inset_0_0_20px_rgba(245,158,11,0.12)]"
         title="Telegram dispatch"
       />
@@ -47,17 +47,12 @@ export function CommandGuideCard() {
             >
               <item.icon className="size-3.5" aria-hidden="true" />
             </div>
-            <Code className="break-words text-[0.65rem] leading-relaxed text-text-secondary">
+            <Code className="break-words text-xs leading-relaxed text-text-secondary">
               {item.command}
             </Code>
           </div>
         ))}
       </div>
-
-      <p className="mt-auto pt-5 text-xs leading-relaxed text-text-secondary">
-        Every mutation is authenticated with the Telegram webhook secret and a
-        chat allowlist. The dashboard itself stays read-only.
-      </p>
     </Card>
   );
 }
